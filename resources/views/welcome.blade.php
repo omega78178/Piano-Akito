@@ -3,7 +3,7 @@
 
 @section('content')
 <!-- Hero section -->
-<section class="h-screen md:h-screen bg-[url('/public/images/piano.jpg')] bg-cover bg-center md:bg-fixed relative">
+<section class="h-screen md:h-screen bg-cover bg-center md:bg-fixed relative" style="background-image: url('{{ asset('images/piano.jpg') }}');">
     <div class="absolute inset-0 bg-black/60"></div>
     <div class="relative flex items-center justify-center h-full text-center text-white px-12">
         <div class="p-7 md:p-30 bg-white/10 rounded-lg">

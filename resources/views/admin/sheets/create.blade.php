@@ -1,51 +1,23 @@
-@extends('layout')
+@extends('layout.admin')
 
-@section('title', 'Sheet toevoegen')
+@section('title', 'Nieuwe sheet')
 
 @section('content')
-    <div class="bg-white shadow-md rounded-lg p-8 max-w-xl mx-auto">
-        <h2 class="text-2xl font-bold mb-6 text-center">Nieuwe sheet toevoegen</h2>
+    <div class="max-w-3xl">
+        <a href="{{ route('admin.sheets.index') }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900 mb-4">
+            ← Terug naar Sheets
+        </a>
+        <h1 class="text-3xl font-bold tracking-tight mb-8">Nieuwe sheet</h1>
 
-        @if ($errors->any())
-            <div class="mb-4 text-red-600">
-                <ul class="pl-4">
-                    @foreach ($errors->all() as $error)
-                        <li>• {{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-        <form action="{{ route('admin.sheets.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <form action="{{ route('admin.sheets.store') }}" method="POST" enctype="multipart/form-data" class="admin-card">
             @csrf
-
-            <div>
-                <label for="title" class="block font-semibold mb-1">Titel</label>
-                <input type="text" name="title" id="title" value="{{ old('title') }}" required
-                       class="w-full border-gray-300 rounded-md p-2 focus:ring focus:ring-indigo-200">
+            <div class="p-6 sm:p-8">
+                @include('admin.sheets._form')
             </div>
 
-            <div>
-                <label for="difficulty" class="block font-semibold mb-1">Moeilijkheidsgraad</label>
-                <select name="difficulty" id="difficulty" class="w-full border-gray-300 rounded-md p-2 focus:ring focus:ring-indigo-200" required>
-                    <option value="">Selecteer...</option>
-                    <option value="Beginner" {{ old('difficulty') == 'Beginner' ? 'selected' : '' }}>Beginner</option>
-                    <option value="Intermediate" {{ old('difficulty') == 'Intermediate' ? 'selected' : '' }}>Intermediate</option>
-                    <option value="Advanced" {{ old('difficulty') == 'Advanced' ? 'selected' : '' }}>Advanced</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="pdf" class="block font-semibold mb-1">PDF bestand</label>
-                <input type="file" name="pdf" id="pdf" accept=".pdf"
-                       class="w-full border-gray-300 rounded-md p-2 focus:ring focus:ring-indigo-200" required>
-            </div>
-
-            <div class="flex justify-end space-x-2">
-                <a href="{{ route('admin.sheets.index') }}" class="btn btn-gray">Annuleren</a>
-                <button type="submit" class="btn btn-indigo font-semibold">
-                    Toevoegen
-                </button>
+            <div class="flex justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 sm:px-8 py-4 rounded-b-2xl">
+                <a href="{{ route('admin.sheets.index') }}" class="btn-secondary">Annuleren</a>
+                <button type="submit" class="btn-primary">Opslaan</button>
             </div>
         </form>
     </div>

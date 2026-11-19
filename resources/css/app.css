@@ -11,3 +11,27 @@
         'Segoe UI Symbol', 'Noto Color Emoji', 'inter', 'open Sans' ;
 }
 
+
+/* ---------- Adminpaneel ---------- */
+@layer components {
+    .admin-card { @apply bg-white rounded-2xl border border-slate-200 shadow-sm; }
+    .admin-label { @apply block text-sm font-medium text-slate-700 mb-1.5; }
+    .admin-input {
+        @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900
+               placeholder:text-slate-400 shadow-sm transition
+               focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15;
+    }
+    .admin-file {
+        @apply block w-full text-sm text-slate-600 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3
+               file:mr-4 file:rounded-md file:border-0 file:bg-indigo-50 file:px-4 file:py-2
+               file:text-sm file:font-semibold file:text-indigo-700 hover:file:bg-indigo-100 file:cursor-pointer;
+    }
+    .admin-error { @apply mt-1.5 text-sm text-red-600; }
+    .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-4 cursor-pointer bg-indigo-600 text-white shadow-sm hover:bg-indigo-500 focus:ring-indigo-500/30; }
+    .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-4 cursor-pointer bg-white text-slate-700 border border-slate-300 shadow-sm hover:bg-slate-50 focus:ring-slate-500/20; }
+    .btn-icon {
+        @apply inline-flex items-center justify-center rounded-lg p-2 text-slate-500 transition cursor-pointer
+               hover:bg-slate-100 hover:text-slate-900;
+    }
+    .btn-icon-danger { @apply inline-flex items-center justify-center rounded-lg p-2 text-slate-500 transition cursor-pointer hover:bg-red-50 hover:text-red-600; }
+}

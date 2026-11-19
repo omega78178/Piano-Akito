@@ -22,7 +22,7 @@ Route::get('/contact', function () {
     return view('contact');
 });
 
-Route::post('/contact', [ContactController::class, 'submit']);
+Route::post('/contact', [ContactController::class, 'submit'])->middleware('throttle:5,1');
 
 Route::resource('news', NewsController::class)->only(['index', 'show']);
 
@@ -35,7 +35,12 @@ Route::prefix('admin')
         ->middleware('admin.basic')
         ->group(function () {
         Route::get('/', function () {
-            return view('admin.dashboard');
+            return view('admin.dashboard', [
+                'newsCount'    => News::count(),
+                'sheetCount'   => \App\Models\Sheet::count(),
+                'latestNews'   => News::latest()->take(5)->get(),
+                'latestSheets' => \App\Models\Sheet::latest()->take(5)->get(),
+            ]);
         })->name('dashboard');
 
         Route::resource('sheets', AdminSheetController::class)->except(['show']);

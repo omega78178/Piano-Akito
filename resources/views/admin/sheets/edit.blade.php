@@ -1,27 +1,25 @@
-{{-- resources/views/sheets/edit.blade.php --}}
-@extends('layout')
+@extends('layout.admin')
+
+@section('title', 'Sheet bewerken')
 
 @section('content')
-    <div class="max-w-2xl mx-auto py-8">
-        <h2 class="text-2xl font-semibold mb-6">Sheet bewerken</h2>
-        <form action="{{ route('admin.sheets.update', $sheet->id) }}" method="POST" enctype="multipart/form-data">
+    <div class="max-w-3xl">
+        <a href="{{ route('admin.sheets.index') }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900 mb-4">
+            ← Terug naar Sheets
+        </a>
+        <h1 class="text-3xl font-bold tracking-tight mb-8">Sheet bewerken</h1>
+
+        <form action="{{ route('admin.sheets.update', $sheet) }}" method="POST" enctype="multipart/form-data" class="admin-card">
             @csrf
-            @method('PUT') {{--Used by updates or editing --}}
+            @method('PUT')
+            <div class="p-6 sm:p-8">
+                @include('admin.sheets._form')
+            </div>
 
-            <label class="block mb-2">Titel
-                <input type="text" name="title" value="{{ old('title', $sheet->title) }}" class="border rounded w-full p-2" required>
-            </label>
-
-            <label class="block mb-2">Moeilijkheid
-                <input type="text" name="difficulty" value="{{ old('difficulty', $sheet->difficulty) }}" class="border rounded w-full p-2">
-            </label>
-
-            <label class="block mb-4">PDF-bestand (optioneel opnieuw uploaden)
-                <input type="file" name="pdf" class="block w-full border rounded p-2">
-            </label>
-
-            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Opslaan</button>
-            <a href="{{ route('admin.sheets.index') }}" class="ml-2 text-gray-600">Annuleren</a>
+            <div class="flex justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 sm:px-8 py-4 rounded-b-2xl">
+                <a href="{{ route('admin.sheets.index') }}" class="btn-secondary">Annuleren</a>
+                <button type="submit" class="btn-primary">Wijzigingen opslaan</button>
+            </div>
         </form>
     </div>
 @endsection
