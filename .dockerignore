@@ -1,0 +1,10 @@
+vendor
+node_modules
+.git
+.env
+.junie
+tests
+storage/logs/*
+public/build
+public/hot
+database/*.sqlite
