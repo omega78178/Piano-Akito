@@ -47,7 +47,7 @@
         </div>
 
         <!-- Socials altijd rechts onder -->
-        <div class="absolute bottom-4 right-4 md:bottom-16 md:right-16 flex space-x-4 sm:space-x-6 z-50">
+        <div class="absolute bottom-4 right-4 md:bottom-16 md:right-16 flex space-x-4 sm:space-x-6">
             @include('assets.socials')
         </div>
 
@@ -71,16 +71,16 @@
                         <div class="p-4 sm:p-6 flex flex-col flex-1">
                             <h3 class="font-bold text-lg sm:text-xl text-blue-900 mb-1 sm:mb-2 group-hover:text-blue-700 transition">
                                 <a href="{{ route('news.show', $post->id) }}" class="hover:underline">
-                                    {{ \Illuminate\Support\Str::limit($post->title, 60, '...') }}
+                                    {{ Str::limit($post->title, 60, '...') }}
                                 </a>
                             </h3>
                             <div class="text-gray-600 leading-relaxed mb-2 sm:mb-3 line-clamp-3 text-sm sm:text-base">
-                                {{ \Illuminate\Support\Str::limit(strip_tags($post->body ?? 'Nog geen inhoud beschikbaar.'), 120, '...') }}
+                                {{ Str::limit(strip_tags($post->body ?? 'Nog geen inhoud beschikbaar.'), 120, '...') }}
                             </div>
                             <div class="flex items-center justify-between mt-auto pt-2 text-xs sm:text-sm">
                                 <span class="text-gray-400 font-mono">
                                     @if($post->publish_date)
-                                        {{ \Illuminate\Support\Carbon::parse($post->publish_date)->format('d M Y') }}
+                                        {{ Carbon::parse($post->publish_date)->format('d M Y') }}
                                     @endif
                                 </span>
                                 <a href="{{ route('news.show', $post->id) }}"
