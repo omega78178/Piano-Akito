@@ -1,7 +1,7 @@
 services:
   app:
     build:
-      context: ../../Downloads
+      context: .
       target: app
     env_file: .env
     environment:
@@ -13,7 +13,7 @@ services:
 
   web:
     build:
-      context: ../../Downloads
+      context: .
       target: web
     ports:
       - "8080:80"            # open http://localhost:8080
