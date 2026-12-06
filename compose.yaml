@@ -1,7 +1,7 @@
 services:
   app:
     build:
-      context: ../../Downloads
+      context: .
       target: app
     env_file: .env
     environment:
@@ -9,17 +9,21 @@ services:
       DB_DATABASE: /data/database.sqlite
     volumes:
       - appdata:/data
+      - uploads:/var/www/html/storage/app/public
     restart: unless-stopped
 
   web:
     build:
-      context: ../../Downloads
+      context: .
       target: web
     ports:
-      - "8080:80"            # open http://localhost:8080
+      - "8080:80"
+    volumes:
+      - uploads:/var/www/html/storage/app/public:ro
     depends_on:
       - app
     restart: unless-stopped
 
 volumes:
   appdata:
+  uploads:
